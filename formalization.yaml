@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Erdős Problem 597 (Erdős–Hajnal Partition Relation ω₁² → (ω₁·ω, 3)²)
+  description: Self-contained Lean 4 / Mathlib formalization of the Erdős–Hajnal ordinal
+    partition relation ω₁² → (ω₁·ω, 3)² (Erdős Problem 597, Erdos597.erdos_597.variants.erdos_hajnal)
+    in ZFC via the Δ-system lemma for finite subsets of ω₁ and simultaneous transfinite
+    recursion.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E02
+  - 05D10
+sources:
+- title: Some problems on finite and infinite graphs
+  authors:
+  - Paul Erdős
+  location: Logic and combinatorics (Arcata, Calif., 1985) (1987), 223-228
+  type: paper
+  relationship: formalizes
+  note: States Erdős Problem 597 and cites the Erdős–Hajnal theorem ω₁² → (ω₁·ω, 3)² in ZFC.
+- title: Erdős Problems — Problem 597
+  location: https://www.erdosproblems.com/597
+  type: website
+  relationship: references
+  note: Problem statement and background for Erdős Problem 597.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/597.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/6caac0dcc1e04503dacfeaec67d4ffb84e31b715/FormalConjectures/ErdosProblems/597.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos597.erdos_597.variants.erdos_hajnal.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/6caac0dcc1e04503dacfeaec67d4ffb84e31b715/FormalConjectures/ErdosProblems/597.lean
+  relationship: adapts
+  note: Adapted Erdos597.erdos_597.variants.erdos_hajnal from upstream commit 6caac0dcc1e04503dacfeaec67d4ffb84e31b715.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos597.erdos_597.variants.erdos_hajnal
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos597
+  statements:
+  - name: erdos_597.variants.erdos_hajnal
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/597.lean at
+      commit 6caac0dcc1e04503dacfeaec67d4ffb84e31b715.
